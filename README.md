@@ -1,131 +1,90 @@
-# 📊 YouTube Video Analytics using Hadoop and Spark
+# YouTube Video Analytics using Hadoop and Spark
 
-## 📌 Project Overview
-This project analyzes **YouTube video statistics** such as views, likes, and engagement
-using **Big Data technologies**.
+## Project Overview
+This project performs distributed analytics on YouTube video statistics using
+Apache Hadoop and Apache Spark. The results are visualized using a Streamlit dashboard.
 
-We built a complete pipeline using:
-- **Apache Hadoop (HDFS)**
-- **Apache Spark**
-- **Streamlit (UI Dashboard)**
+## Technologies Used
 
-The system runs on a **multi-node cluster** with one master node and two worker nodes.
-
----
-
-## 👥 Team Details
-- **Team Size:** 3 members  
-- **Role Distribution:**  
-  - Cluster setup & configuration  
-  - Spark analytics  
-  - UI development  
-
----
-
-## 🧱 System Architecture
-- **1 Master Node**
-  - NameNode
-  - ResourceManager
-  - Spark Master
-- **2 Worker Nodes**
-  - DataNode
-  - NodeManager
-  - Spark Worker
-
----
-
-## ⚙️ Technologies Used
-- Apache Hadoop 3.x
-- Apache Spark 3.x
-- HDFS
-- YARN
-- Scala (Spark Shell)
+- Apache Hadoop (HDFS, YARN)
+- Apache Spark
 - Python
 - Streamlit
-- Ubuntu 24.04 (VM)
+- Scala
+- Ubuntu Linux
+- VirtualBox
 
----
+## Cluster Setup
 
-## 📂 Dataset
-- **Source:** Public YouTube Trending Video Statistics dataset
-- **Format:** CSV
-- **Storage:** HDFS (`/youtube/raw/`)
+- 1 Master Node
+- 2 Worker Nodes
+- Hadoop distributed file system
+- Spark standalone cluster
 
----
+## Dataset
 
-## 🔍 Analytics Performed
-- Top 10 videos by **views**
-- Engagement score calculation:
+Public YouTube trending video dataset containing:
 
+- Video title
+- Channel
+- Views
+- Likes
+- Comments
 
+## Spark Analytics
 
+The Spark program performs:
 
-youtube-bigdata-project/
-│
-├── README.md
-├── .gitignore
-│
-├── spark_analysis/
-│   └── youtube_spark_analysis.scala
-│
-├── ui/
-│   └── youtube_dashboard.py
-│
-├── youtube_ui_data/
-│   ├── top_views.csv
-│   └── engagement.csv
-│
-├── docs/
-│   └── project_architecture.md
-│
-└── screenshots/
-    ├── hadoop_cluster.png
-    ├── spark_ui.png
-    ├── streamlit_dashboard.png
-
-
-
-
----
-
-## 📊 Analytics Performed
 - Top 10 videos by views
 - Engagement score calculation
-- Spark DataFrame analytics
-- Results stored back into HDFS
 
----
+Engagement formula:
+(likes + comment_count) / views
 
-## 🖥 UI Dashboard
-A Streamlit-based dashboard is used to visualize:
+
+
+Results are saved into HDFS.
+
+## UI Dashboard
+
+A Streamlit dashboard displays:
+
 - Top viewed videos
-- Engagement statistics
-- Key metrics
+- Engagement analysis
+- Charts and metrics
 
----
+## How to Run
 
-## ▶️ How to Run
-
-### Hadoop
-```bash
+Start Hadoop:
 start-dfs.sh
 start-yarn.sh
 
 
-###Spark
-spark-shell
+Start Spark:
+start-master.sh
+start-worker.sh
 
 
-###UI
+Run UI:
 source ui-env/bin/activate
-streamlit run youtube_dashboard.py
+streamlit run ui/youtube_dashboard.py
 
 
-👨‍💻 Author
+
+## Project Structure
+
+youtube-bigdata-project/
+├── spark_analysis/
+├── ui/
+├── youtube_ui_data/
+├── docs/
+├── screenshots/
+└── README.md
+
+
+
+## Author
+
 Santosh Kumar
-Angad
-Rudra
-
-Save & exit.
-
-
+Angad Aheer
+Rudra Verma
