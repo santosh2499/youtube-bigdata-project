@@ -61,13 +61,27 @@ The system runs on a **multi-node cluster** with one master node and two worker 
 
 
 youtube-bigdata-project/
+│
+├── README.md
+├── .gitignore
+│
 ├── spark_analysis/
-│ └── youtube_spark_analysis.scala
+│   └── youtube_spark_analysis.scala
+│
 ├── ui/
-│ └── youtube_dashboard.py
-├── screenshots/
+│   └── youtube_dashboard.py
+│
+├── youtube_ui_data/
+│   ├── top_views.csv
+│   └── engagement.csv
+│
 ├── docs/
-└── README.md
+│   └── project_architecture.md
+│
+└── screenshots/
+    ├── hadoop_cluster.png
+    ├── spark_ui.png
+    ├── streamlit_dashboard.png
 
 
 
